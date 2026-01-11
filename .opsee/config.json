@@ -1,0 +1,166 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "how",
+    "description": "An intelligent shell assistant that helps with commands, explanations, and code generation directly from your terminal.",
+    "type": "cli"
+  },
+  "tech_stack": {
+    "primary_language": "go",
+    "languages": [
+      {
+        "name": "go",
+        "version": "1.22.4",
+        "files": [
+          "*.go",
+          "**/*.go"
+        ]
+      },
+      {
+        "name": "shell",
+        "files": [
+          "scripts/*.sh",
+          "Makefile"
+        ]
+      },
+      {
+        "name": "yaml",
+        "files": [
+          "*.yml",
+          "*.yaml",
+          "**/*.yml",
+          "**/*.yaml"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "cobra",
+        "version": "1.9.1",
+        "type": "cli"
+      },
+      {
+        "name": "viper",
+        "version": "1.20.1",
+        "type": "config"
+      },
+      {
+        "name": "survey",
+        "version": "2.3.7",
+        "type": "ui"
+      }
+    ]
+  },
+  "structure": {
+    "source_dirs": [
+      {
+        "path": "cmd/how",
+        "purpose": "main application entry point"
+      },
+      {
+        "path": "internal",
+        "purpose": "internal application logic and CLI implementation"
+      },
+      {
+        "path": "pkg",
+        "purpose": "reusable packages and providers"
+      },
+      {
+        "path": "scripts",
+        "purpose": "installation and utility scripts"
+      }
+    ],
+    "config_files": [
+      {
+        "path": "go.mod",
+        "type": "dependencies"
+      },
+      {
+        "path": "Makefile",
+        "type": "build"
+      },
+      {
+        "path": ".opsee/config.yaml",
+        "type": "project_config"
+      }
+    ],
+    "entry_points": [
+      {
+        "path": "cmd/how/main.go",
+        "type": "main"
+      }
+    ]
+  },
+  "patterns": {
+    "architecture": "modular",
+    "api_style": "provider-pattern",
+    "testing_approach": "unit"
+  },
+  "commands": {
+    "install": "go mod tidy \u0026\u0026 go mod download",
+    "build": "make build",
+    "test": "make test",
+    "lint": "make lint",
+    "dev": "make dev",
+    "start": "./bin/how"
+  },
+  "conventions": {
+    "naming": {
+      "files": "snake_case",
+      "components": "PascalCase",
+      "functions": "camelCase"
+    },
+    "imports": {
+      "style": "absolute"
+    }
+  },
+  "documentation": {},
+  "dependencies": {
+    "critical": [
+      {
+        "name": "cobra",
+        "purpose": "CLI framework and command structure"
+      },
+      {
+        "name": "viper",
+        "purpose": "configuration management"
+      },
+      {
+        "name": "survey",
+        "purpose": "interactive prompts and user input"
+      }
+    ],
+    "dev": [
+      {
+        "name": "spinner",
+        "purpose": "loading indicators"
+      },
+      {
+        "name": "color",
+        "purpose": "terminal output formatting"
+      }
+    ]
+  },
+  "agent_hints": {
+    "code_style": "functional",
+    "test_framework": "go test",
+    "preferred_patterns": [
+      "provider pattern",
+      "factory pattern",
+      "command pattern"
+    ],
+    "avoid": [
+      "global state",
+      "hardcoded configurations"
+    ],
+    "notes": [
+      "This is a CLI tool for AI-assisted shell commands",
+      "Uses provider pattern for different AI services (Anthropic, etc.)",
+      "Context-aware with git and project detection",
+      "Maintains conversation history",
+      "Supports shell integration and interactive setup",
+      "Entry point is cmd/how/main.go which calls cli.Execute()",
+      "Configuration stored in ~/.config/how/"
+    ]
+  }
+}
