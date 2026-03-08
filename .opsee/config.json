@@ -15,22 +15,6 @@
           "*.go",
           "**/*.go"
         ]
-      },
-      {
-        "name": "shell",
-        "files": [
-          "scripts/*.sh",
-          "Makefile"
-        ]
-      },
-      {
-        "name": "yaml",
-        "files": [
-          "*.yml",
-          "*.yaml",
-          "**/*.yml",
-          "**/*.yaml"
-        ]
       }
     ],
     "frameworks": [
@@ -42,12 +26,17 @@
       {
         "name": "viper",
         "version": "1.20.1",
-        "type": "config"
+        "type": "configuration"
       },
       {
         "name": "survey",
         "version": "2.3.7",
-        "type": "ui"
+        "type": "interactive-prompts"
+      }
+    ],
+    "infrastructure": [
+      {
+        "type": "github-actions"
       }
     ]
   },
@@ -55,33 +44,53 @@
     "source_dirs": [
       {
         "path": "cmd/how",
-        "purpose": "main application entry point"
+        "purpose": "Main application entry point"
       },
       {
-        "path": "internal",
-        "purpose": "internal application logic and CLI implementation"
+        "path": "internal/cli",
+        "purpose": "Command-line interface implementation"
       },
       {
-        "path": "pkg",
-        "purpose": "reusable packages and providers"
+        "path": "internal/config",
+        "purpose": "Configuration management"
       },
       {
-        "path": "scripts",
-        "purpose": "installation and utility scripts"
+        "path": "internal/context",
+        "purpose": "Context extraction and project detection"
+      },
+      {
+        "path": "internal/manager",
+        "purpose": "Core application management"
+      },
+      {
+        "path": "pkg/extractor",
+        "purpose": "Command extraction utilities"
+      },
+      {
+        "path": "pkg/providers",
+        "purpose": "AI provider integrations"
+      },
+      {
+        "path": "pkg/text",
+        "purpose": "Text formatting and processing"
+      },
+      {
+        "path": "pkg/version",
+        "purpose": "Version information"
       }
     ],
     "config_files": [
       {
         "path": "go.mod",
-        "type": "dependencies"
+        "type": "go-module"
       },
       {
         "path": "Makefile",
-        "type": "build"
+        "type": "build-config"
       },
       {
-        "path": ".opsee/config.yaml",
-        "type": "project_config"
+        "path": ".github/workflows/release.yml",
+        "type": "ci-cd"
       }
     ],
     "entry_points": [
@@ -93,11 +102,11 @@
   },
   "patterns": {
     "architecture": "modular",
-    "api_style": "provider-pattern",
-    "testing_approach": "unit"
+    "api_style": "cli",
+    "testing_approach": "go-test"
   },
   "commands": {
-    "install": "go mod tidy \u0026\u0026 go mod download",
+    "install": "make install",
     "build": "make build",
     "test": "make test",
     "lint": "make lint",
@@ -111,7 +120,8 @@
       "functions": "camelCase"
     },
     "imports": {
-      "style": "absolute"
+      "style": "absolute",
+      "alias": "github.com/Codilas/how/*"
     }
   },
   "documentation": {},
@@ -123,44 +133,40 @@
       },
       {
         "name": "viper",
-        "purpose": "configuration management"
+        "purpose": "Configuration management"
       },
       {
         "name": "survey",
-        "purpose": "interactive prompts and user input"
+        "purpose": "Interactive command-line prompts"
       }
     ],
     "dev": [
       {
-        "name": "spinner",
-        "purpose": "loading indicators"
-      },
-      {
-        "name": "color",
-        "purpose": "terminal output formatting"
+        "name": "golangci-lint",
+        "purpose": "Go code linting and static analysis"
       }
     ]
   },
   "agent_hints": {
-    "code_style": "functional",
-    "test_framework": "go test",
+    "code_style": "mixed",
+    "test_framework": "go-test",
     "preferred_patterns": [
-      "provider pattern",
-      "factory pattern",
-      "command pattern"
+      "command-pattern",
+      "factory-pattern",
+      "interface-segregation"
     ],
     "avoid": [
-      "global state",
-      "hardcoded configurations"
+      "global-variables",
+      "tight-coupling"
     ],
     "notes": [
-      "This is a CLI tool for AI-assisted shell commands",
-      "Uses provider pattern for different AI services (Anthropic, etc.)",
-      "Context-aware with git and project detection",
-      "Maintains conversation history",
-      "Supports shell integration and interactive setup",
-      "Entry point is cmd/how/main.go which calls cli.Execute()",
-      "Configuration stored in ~/.config/how/"
+      "CLI tool for AI-powered shell assistance",
+      "Supports multiple AI providers through abstracted interfaces",
+      "Context-aware - extracts git, project, and command history information",
+      "Interactive setup wizard for initial configuration",
+      "Modular provider system allows easy addition of new AI services",
+      "Uses cobra for command structure and viper for configuration",
+      "History tracking for conversation context"
     ]
   }
 }
