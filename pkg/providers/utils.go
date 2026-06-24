@@ -1,7 +1,6 @@
 package providers
 
 import (
-	"fmt"
 	"strings"
 )
 
@@ -23,7 +22,12 @@ func IsCommandSafe(command string) bool {
 	dangerousCommands := []string{
 		"rm", "sudo", "chmod", "mv", "dd", "mkfs", "fdisk",
 	}
-	cmd := strings.Fields(command)[0]
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		// An empty/whitespace command has nothing to run; treat as unsafe.
+		return false
+	}
+	cmd := fields[0]
 
 	for _, dangerous := range dangerousCommands {
 		if cmd == dangerous {
@@ -36,7 +40,11 @@ func IsCommandSafe(command string) bool {
 
 // CategorizeCommand categorizes a command into a specific category
 func CategorizeCommand(command string) CommandCategory {
-	cmd := strings.Fields(command)[0]
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		return CategoryGeneral
+	}
+	cmd := fields[0]
 
 	categories := map[string]CommandCategory{
 		"ls":   CategoryFile,
@@ -91,10 +99,6 @@ func ExtractCodeBlocks(text string) []CodeBlock {
 		}
 	}
 
-	fmt.Println("\n---------------------------\n")
-	fmt.Printf("Extracted code blocks: %+v", blocks)
-	fmt.Println("\n---------------------------\n")
-
 	return blocks
 }
 
@@ -119,10 +123,6 @@ func ExtractCommands(text string) []SuggestedCommand {
 			})
 		}
 	}
-
-	fmt.Println("\n---------------------------\n")
-	fmt.Printf("Extracted commands: %+v", commands)
-	fmt.Println("\n---------------------------\n")
 
 	return commands
 }

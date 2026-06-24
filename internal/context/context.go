@@ -210,7 +210,11 @@ func isImportantFile(name string) bool {
 		"Cargo.toml": true, "Cargo.lock": true,
 		"Dockerfile": true, "docker-compose.yml": true, "docker-compose.yaml": true,
 		"Makefile": true, "makefile": true,
-		".gitignore": true, ".env": true, ".env.example": true,
+		// NOTE: ".env" is intentionally excluded. It commonly holds secrets
+		// (API keys, DB passwords), and important files have their contents
+		// read and sent to the AI provider. Only the safe ".env.example" is
+		// treated as important.
+		".gitignore": true, ".env.example": true,
 		"tsconfig.json": true, "babel.config.js": true, "webpack.config.js": true,
 		"pom.xml": true, "build.gradle": true,
 	}
