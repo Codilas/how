@@ -100,8 +100,9 @@ func (c *Config) Save(configFile string) error {
 		configFile = filepath.Join(configDir, "config.yaml")
 	}
 
-	// Ensure directory exists
-	if err := os.MkdirAll(filepath.Dir(configFile), 0755); err != nil {
+	// Ensure directory exists. Use 0700 since the config may contain secrets
+	// (provider API keys) and should not be accessible to other users.
+	if err := os.MkdirAll(filepath.Dir(configFile), 0700); err != nil {
 		return fmt.Errorf("failed to create config directory: %w", err)
 	}
 
@@ -111,8 +112,8 @@ func (c *Config) Save(configFile string) error {
 		return fmt.Errorf("failed to marshal config: %w", err)
 	}
 
-	// Write file
-	if err := os.WriteFile(configFile, data, 0644); err != nil {
+	// Write file with 0600 (owner read/write only) to protect the API key.
+	if err := os.WriteFile(configFile, data, 0600); err != nil {
 		return fmt.Errorf("failed to write config file: %w", err)
 	}
 
